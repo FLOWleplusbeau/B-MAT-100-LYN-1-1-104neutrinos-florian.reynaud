@@ -5,12 +5,13 @@ import sys
 
 def description():
     print("USAGE")
-    print("    ./103cipher message key flag")
+    print("    ./104neutrinos n a h sd")
     print()
     print("DESCRIPTION")
-    print("    message   a message, made of ASCII characters")
-    print("    key       the encryption key, made of ASCII characters")
-    print("    flag      0 for the message to be encrypted, 1 to be decrypted")
+    print("    n    number of values")
+    print("    a    arithmetic mean")
+    print("    h    harmonic mean")
+    print("    sd   standard deviation")
 
 def is_num(c):
     if c in "0123456789":
@@ -18,4 +19,6 @@ def is_num(c):
     return 0
 
 if __name__ == '__main__':
-    pass
+    if len(sys.argv) == 2 and sys.argv[1] == "-h":
+        description()
+        exit(0)
