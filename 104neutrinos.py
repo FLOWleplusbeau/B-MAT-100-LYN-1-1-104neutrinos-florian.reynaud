@@ -25,17 +25,32 @@ def calculate_arithmetic_mean(n, a, new_value):
 def calculate_harmonic_mean(n, h, new_value):
     return (n + 1) / ((n / h) + (1 / new_value))
 
+def calculate_standart_deviation(sd, a, n, new_value):
+    return math.sqrt((((sd ** 2 + a ** 2) * (n - 1) + new_value ** 2) / n) - (((a * (n - 1)) + new_value) / n) ** 2)
+
+def calculate_root_mean(sd, a, n, new_value):
+    return math.sqrt(((sd ** 2 + a ** 2) * (n - 1) + new_value ** 2) / n)
+
 def neutrinos(n, a, h, sd):
     new_value = input("Enter next value: ")
+    if (n < 0):
+        exit(84)
     if new_value == "END":
         exit(0)
-    a = calculate_arithmetic_mean(n, a, int(new_value))
-    h = calculate_harmonic_mean(n, h, int(new_value))
+    try:
+        new_value = int(new_value)
+    except:
+        exit(84)
+    a = calculate_arithmetic_mean(n, a, new_value)
+    h = calculate_harmonic_mean(n, h, new_value)
+    sd = calculate_standart_deviation(sd, a, n, new_value)
+    rm = calculate_root_mean(sd ,a ,n , new_value)
     n += 1
-    print(f"    Numbers of values:  {n}")
-    print(f"    Standart deviation: {round(sd, 2)}")
-    print(f"    Arithmetic mean:    {round(a, 2)}")
-    print(f"    Harmonic mean:      {round(h, 2)}")
+    print(f"\tNumbers of values:\t{n}")
+    print(f"\tStandart deviation:\t{round(sd, 2)}")
+    print(f"\tArithmetic mean:\t{round(a, 2)}")
+    print(f"\tRoot mean square:\t{round(rm, 2)}")
+    print(f"\tHarmonic mean:\t\t{round(h, 2)}")
     print()
     neutrinos(n, a, h, sd)
 
